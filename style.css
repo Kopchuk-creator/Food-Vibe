@@ -163,6 +163,24 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .theme-toggle:hover { color: var(--gold); transform: rotate(15deg); }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 34px;
+  padding: 0 0.55rem;
+  font-family: var(--font-main);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cream);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+}
+.lang-toggle:hover { color: var(--gold); border-color: var(--gold); }
+
 .cart-toggle { position: relative; font-size: 1.35rem; padding: 0.5rem; color: var(--cream); }
 .cart-toggle:hover { color: var(--gold); }
 

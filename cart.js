@@ -28,7 +28,7 @@ function updateThemeToggleIcons() {
   const isLight = document.documentElement.classList.contains('light-theme');
   document.querySelectorAll('.theme-toggle').forEach(btn => {
     btn.textContent = isLight ? '🌙' : '☀️';
-    btn.setAttribute('aria-label', isLight ? 'Увімкнути темну тему' : 'Увімкнути світлу тему');
+    btn.setAttribute('aria-label', isLight ? window.t('themeDark') : window.t('themeLight'));
   });
 }
 
@@ -82,7 +82,7 @@ function addToCart(id) {
   }
   
   saveCart();
-  showToast(`✅ <strong>${item.name}</strong> додано в кошик`);
+  showToast(window.t('toastAdded').replace('{name}', window.dishField(item, 'name')));
 
   // --- Анімація іконки кошика при додаванні ---
   const cartToggleBtn = document.querySelector('.cart-toggle');
@@ -158,12 +158,12 @@ function updateFreeDeliveryProgress(total) {
   if (!progressText || !progressFill) return;
 
   if (total >= threshold) {
-    progressText.innerHTML = '🎉 <strong>Ура!</strong> У вас безкоштовна доставка!';
+    progressText.innerHTML = window.t('freeDeliveryDone');
     progressFill.style.width = '100%';
     progressFill.classList.add('success');
   } else {
     const remaining = threshold - total;
-    progressText.innerHTML = `Додайте товарів ще на <strong>${remaining} грн</strong> для безкоштовної доставки!`;
+    progressText.innerHTML = window.t('freeDeliveryAdd').replace('{n}', window.money(remaining));
     const percent = (total / threshold) * 100;
     progressFill.style.width = `${percent}%`;
     progressFill.classList.remove('success');
@@ -177,28 +177,32 @@ function renderCart() {
   if (!cartItemsContainer || !cartTotalElement) return;
 
   if (cart.length === 0) {
-    cartItemsContainer.innerHTML = '<div class="cart-empty-msg">Ваш кошик порожній 🛒</div>';
-    cartTotalElement.textContent = '0 грн';
+    cartItemsContainer.innerHTML = `<div class="cart-empty-msg">${window.t('cartEmpty')}</div>`;
+    cartTotalElement.textContent = window.money(0);
     document.getElementById('cart-checkout-btn').disabled = true;
-    updateFreeDeliveryProgress(0); 
+    updateFreeDeliveryProgress(0);
     return;
   }
 
   document.getElementById('cart-checkout-btn').disabled = false;
   let html = '';
-  
+
   cart.forEach(item => {
+    // Назву/фото беремо з актуального меню — щоб відповідали обраній мові
+    const menuItem = window.menuData ? window.menuData.find(m => m.id === item.id) : null;
+    const displayName = menuItem ? window.dishField(menuItem, 'name') : item.name;
+    const displayImg = menuItem ? menuItem.image : item.image;
     html += `
       <div class="cart-item">
-        <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+        <img src="${displayImg}" alt="${displayName}" class="cart-item-img">
         <div class="cart-item-info">
-          <div class="cart-item-title">${item.name}</div>
-          <div class="cart-item-price">${item.price} грн</div>
+          <div class="cart-item-title">${displayName}</div>
+          <div class="cart-item-price">${window.money(item.price)}</div>
           <div class="cart-item-controls">
             <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
             <span>${item.qty}</span>
             <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
-            <button class="remove-btn" onclick="removeFromCart('${item.id}')">Видалити</button>
+            <button class="remove-btn" onclick="removeFromCart('${item.id}')">${window.t('remove')}</button>
           </div>
         </div>
       </div>
@@ -207,7 +211,7 @@ function renderCart() {
 
   cartItemsContainer.innerHTML = html;
   const currentTotal = getTotal();
-  cartTotalElement.textContent = `${currentTotal} грн`;
+  cartTotalElement.textContent = window.money(currentTotal);
   
   updateFreeDeliveryProgress(currentTotal);
 }

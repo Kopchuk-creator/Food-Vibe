@@ -49,33 +49,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Рендеринг карток страв ---
   function createCardHTML(item) {
+    const name = window.dishField(item, 'name');
+    const desc = window.dishField(item, 'description');
+    const weight = window.dishField(item, 'weight');
+
     const badgeHtml = item.available
       ? ''
-      : '<span class="card-badge unavailable">Немає в наявності</span>';
+      : `<span class="card-badge unavailable">${window.t('unavailable')}</span>`;
 
     const freshHtml = item.category === 'salads'
-      ? '<span class="card-badge fresh">🌿 Свіже</span>'
+      ? `<span class="card-badge fresh">${window.t('fresh')}</span>`
       : '';
 
     const btnHtml = item.available
-      ? `<button class="btn btn-primary" onclick="addToCart('${item.id}')">У кошик</button>`
-      : `<button class="btn btn-primary" disabled>У кошик</button>`;
+      ? `<button class="btn btn-primary" onclick="addToCart('${item.id}')">${window.t('addToCart')}</button>`
+      : `<button class="btn btn-primary" disabled>${window.t('addToCart')}</button>`;
 
     return `
       <div class="card" data-category="${item.category}">
         <div class="card-head">
-          <h3 class="card-title">${item.name}</h3>
-          <p class="card-desc">${item.description} <span style="opacity:.7">— ${item.weight}</span></p>
+          <h3 class="card-title">${name}</h3>
+          <p class="card-desc">${desc} <span style="opacity:.7">— ${weight}</span></p>
         </div>
         <div class="card-img-wrap">
-          <img src="${item.image}" alt="${item.name}" width="600" height="400" loading="lazy"
+          <img src="${item.image}" alt="${name}" width="600" height="400" loading="lazy"
                class="fade-img"
                onload="this.classList.add('loaded')">
           ${freshHtml}
           ${badgeHtml}
         </div>
         <div class="card-buy">
-          <span class="card-price">${item.price} грн</span>
+          <span class="card-price">${window.money(item.price)}</span>
           ${btnHtml}
         </div>
       </div>
@@ -90,16 +94,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const today = specials[new Date().getDate() % specials.length];
     if (today) {
       todaySpecialId = today.id;
+      const tName = window.dishField(today, 'name');
+      const tDesc = window.dishField(today, 'description');
+      const tWeight = window.dishField(today, 'weight');
       heroSpecial.innerHTML = `
         <div class="hero-special-card">
-          <span class="hero-special-badge">🔥 Хіт дня</span>
-          <img src="${today.image}" alt="${today.name}" width="600" height="400" loading="eager">
+          <span class="hero-special-badge">${window.t('hitOfDay')}</span>
+          <img src="${today.image}" alt="${tName}" width="600" height="400" loading="eager">
           <div class="hero-special-body">
-            <h3>${today.name}</h3>
-            <p>${today.description} <span style="opacity:.7">— ${today.weight}</span></p>
+            <h3>${tName}</h3>
+            <p>${tDesc} <span style="opacity:.7">— ${tWeight}</span></p>
             <div class="hero-special-footer">
-              <span class="card-price">${today.price} грн</span>
-              <button class="btn btn-primary" onclick="addToCart('${today.id}')">У кошик</button>
+              <span class="card-price">${window.money(today.price)}</span>
+              <button class="btn btn-primary" onclick="addToCart('${today.id}')">${window.t('addToCart')}</button>
             </div>
           </div>
         </div>
@@ -199,16 +206,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const summaryEl = document.getElementById('order-summary');
     if (summaryEl) {
-      let rows = `<div class="summary-row"><span>Товари</span><span>${subtotal} грн</span></div>`;
+      let rows = `<div class="summary-row"><span>${window.t('summaryItems')}</span><span>${window.money(subtotal)}</span></div>`;
       if (currentOrderType === 'delivery') {
-        rows += `<div class="summary-row"><span>Доставка</span><span>${fee === 0 ? 'Безкоштовно' : fee + ' грн'}</span></div>`;
+        rows += `<div class="summary-row"><span>${window.t('summaryDelivery')}</span><span>${fee === 0 ? window.t('summaryFree') : window.money(fee)}</span></div>`;
       } else if (discount > 0) {
-        rows += `<div class="summary-row summary-discount"><span>Знижка за самовивіз (10%)</span><span>-${discount} грн</span></div>`;
+        rows += `<div class="summary-row summary-discount"><span>${window.t('summaryDiscount')}</span><span>-${window.money(discount)}</span></div>`;
       }
       summaryEl.innerHTML = rows;
     }
 
-    if (finalTotal) finalTotal.textContent = `${total} грн`;
+    if (finalTotal) finalTotal.textContent = window.money(total);
     return total;
   }
 
@@ -278,9 +285,9 @@ document.addEventListener('DOMContentLoaded', () => {
     radio.addEventListener('change', (e) => {
       if (!submitBtn) return;
       if (e.target.value === 'card') {
-        submitBtn.textContent = 'Перейти до оплати';
+        submitBtn.textContent = window.t('btnPay');
       } else {
-        submitBtn.textContent = 'Підтвердити';
+        submitBtn.textContent = window.t('btnConfirm');
       }
     });
   });
@@ -310,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const phone = document.getElementById('phone').value;
 
       if (!validatePhone(phone)) {
-        showPhoneError('Невалідний формат. Приклад: +38 (050) 123-45-67 або 0501234567');
+        showPhoneError(window.t('phoneError'));
         document.getElementById('phone').focus();
         return;
       }
@@ -348,7 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
       console.log('🚀 Дані готові до відправки на API:', JSON.stringify(orderPayload, null, 2));
 
       const originalBtnText = submitBtn.textContent;
-      submitBtn.textContent = 'Обробка...';
+      submitBtn.textContent = window.t('btnProcessing');
       submitBtn.classList.add('loading');
 
       setTimeout(() => {

@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="hero-special-badge">${window.t('hitOfDay')}</span>
           <img src="${today.image}" alt="${tName}" width="600" height="400" loading="eager">
           <div class="hero-special-body">
-            <h3>${tName}</h3>
+            <p class="hero-special-name">${tName}</p>
             <p>${tDesc} <span style="opacity:.7">— ${tWeight}</span></p>
             <div class="hero-special-footer">
               <span class="card-price">${window.money(today.price)}</span>

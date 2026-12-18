@@ -34,7 +34,7 @@
       btnProcessing: 'Обробка...',
       themeLight: 'Увімкнути світлу тему',
       themeDark: 'Увімкнути темну тему',
-      phoneError: 'Невалідний формат. Приклад: +38 (050) 123-45-67 або 0501234567'
+      phoneError: 'Невалідний формат. Приклад: +38 (000) 000-00-00 або 0000000000'
     },
     en: {
       addToCart: 'Add to cart',
@@ -55,7 +55,7 @@
       btnProcessing: 'Processing...',
       themeLight: 'Switch to light theme',
       themeDark: 'Switch to dark theme',
-      phoneError: 'Invalid format. Example: +38 (050) 123-45-67 or 0501234567'
+      phoneError: 'Invalid format. Example: +38 (000) 000-00-00 or 0000000000'
     }
   };
 
@@ -155,11 +155,13 @@
     'вул. Соборна, 15, Надвірна': '15 Soborna St., Nadvirna',
     'Дякуємо, що ви з нами!': 'Thank you for being with us!',
     '© 2026 Food&Vibe Cafe · Всі права захищені': '© 2026 Food&Vibe Cafe · All rights reserved',
+    'Навчальний проєкт: кафе й відгуки вигадані': 'Student project: the café and reviews are fictional',
 
     // Кошик / чекаут / успіх (статичні)
     'Ваш кошик': 'Your cart',
     'Разом:': 'Total:',
     'Оформити замовлення': 'Place an order',
+    'Навчальний проєкт: замовлення нікуди не надсилається': 'Student project: orders are not sent anywhere',
     'Оформлення замовлення': 'Checkout',
     "Ім'я": 'Name',
     'Адреса доставки': 'Delivery address',
@@ -244,14 +246,11 @@
     'Змінити тему': 'Change theme',
 
     // <title> сторінок
-    'Головна - Затишне Міське Кафе | Доставка їжі в Надвірній':
-      'Home — Cozy City Café | Food Delivery in Nadvirna',
-    'Меню - Затишне Міське Кафе | Піца, Паста, Салати':
-      'Menu — Cozy City Café | Pizza, Pasta, Salads',
-    'Про нас - Затишне Міське Кафе': 'About — Cozy City Café',
-    'Умови доставки та самовивозу - Затишне Міське Кафе':
-      'Delivery & Pickup Terms — Cozy City Café',
-    'Контакти - Затишне Міське Кафе': 'Contacts — Cozy City Café'
+    'Food&Vibe — кафе в Надвірній': 'Food&Vibe — café in Nadvirna',
+    'Меню — Food&Vibe': 'Menu — Food&Vibe',
+    'Доставка та самовивіз — Food&Vibe': 'Delivery & Pickup — Food&Vibe',
+    'Про нас — Food&Vibe': 'About — Food&Vibe',
+    'Контакти — Food&Vibe': 'Contacts — Food&Vibe'
   };
 
   function norm(s) {

@@ -174,8 +174,8 @@
     'Самовивіз': 'Pickup',
     '0 грн': '0 UAH',
     'Дякуємо за замовлення!': 'Thank you for your order!',
-    'Ваше замовлення': 'Your order',
-    'успішно оформлено.': 'has been placed successfully.',
+    'Замовлення': 'Order',
+    'прийнято. Це демонстрація: його нікуди не надіслано.': "accepted. This is a demo: it hasn't been sent anywhere.",
     'Наш менеджер зв\'яжеться з вами найближчим часом для підтвердження деталей.':
       'Our manager will contact you shortly to confirm the details.',
     'На головну': 'Home page',

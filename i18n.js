@@ -176,8 +176,6 @@
     'Дякуємо за замовлення!': 'Thank you for your order!',
     'Замовлення': 'Order',
     'прийнято. Це демонстрація: його нікуди не надіслано.': "accepted. This is a demo: it hasn't been sent anywhere.",
-    'Наш менеджер зв\'яжеться з вами найближчим часом для підтвердження деталей.':
-      'Our manager will contact you shortly to confirm the details.',
     'На головну': 'Home page',
 
     // Меню (сторінка)
